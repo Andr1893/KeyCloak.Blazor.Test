@@ -1,0 +1,17 @@
+﻿@using Keycloak.Blazor.Server.Components.Layout
+@using Microsoft.AspNetCore.Components.Authorization
+<CascadingAuthenticationState>
+    <Router AppAssembly="@typeof(Program).Assembly">
+        <Found Context="routeData">
+            <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
+                <NotAuthorized>
+                    <h3>Não autorizado</h3>
+                    <p>Por favor <a href="authentication/login">faça login</a>.</p>
+                </NotAuthorized>
+            </AuthorizeRouteView>
+        </Found>
+        <NotFound>
+            <h3>Página não encontrada</h3>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>
